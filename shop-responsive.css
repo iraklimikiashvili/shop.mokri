@@ -60,3 +60,14 @@ body{padding-top:var(--shop-header)}
 
 /* Short landscape screens: scroll from the first menu item. */
 @media(max-width:900px){.header-nav{justify-content:flex-start}.header-nav>*{flex-shrink:0}}
+
+/* 280px and high text zoom: two distinct header rows, no forced overlap. */
+@media(max-width:320px){
+ :root{--shop-header:calc(100px + env(safe-area-inset-top,0px))}
+ .lang-bar{grid-template-columns:minmax(0,1fr);grid-template-rows:44px 48px;justify-items:center;row-gap:0;padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px))}
+ .lang-bar-logo-wrap{grid-row:1;grid-column:1;justify-self:center}
+ .header-right{grid-row:2;grid-column:1;justify-self:center;gap:8px;max-width:100%}
+ .lang-btn{padding-inline:6px}
+ .nav-toggle{width:40px}
+ .nav-cart{width:34px}
+}
