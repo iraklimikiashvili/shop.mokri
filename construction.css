@@ -46,3 +46,20 @@ footer{position:relative;min-height:60px;display:flex;align-items:center;justify
   }
   .actions { grid-template-columns: minmax(0, 1fr); max-width: 320px; }
 }
+
+/* Allow the top bar and labels to reflow on narrow phones and text zoom. */
+.topbar { flex-wrap:wrap; }
+.wordmark,.languages,.visual-top>span,.visual-bottom>span { min-width:0; }
+.languages { flex-shrink:0; }
+.panel,.construction { min-width:0; }
+.visual-top,.visual-bottom { flex-wrap:wrap; overflow-wrap:anywhere; }
+@media(max-width:360px){
+  .topbar { padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px)); gap:6px; }
+  .wordmark { font-size:17px; letter-spacing:2px; }
+  .wordmark small { margin-left:4px; padding:4px; }
+  .languages button { min-width:25px; padding-inline:4px; }
+  main { padding-inline:12px; }
+  .panel { padding:18px 12px; }
+  .eyebrow { max-width:100%; overflow-wrap:anywhere; letter-spacing:.5px; }
+}
+@media(max-width:280px){ .topbar {justify-content:center;} }
